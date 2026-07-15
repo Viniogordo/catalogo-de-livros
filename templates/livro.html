@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ livro.titulo }} - Catálogo de Livros</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>📚 Catálogo de Livros</h1>
+                <p>Detalhes do livro</p>
+            </div>
+            <nav>
+                <a href="{{ url_for('index') }}" class="nav-link">Buscar</a>
+                <a href="{{ url_for('catalogo') }}" class="nav-link">Ver Catálogo</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="livro-detalhes">
+                <div class="livro-header">
+                    <div class="livro-imagem">
+                        {% if livro.imagem %}
+                        <img src="{{ livro.imagem }}" alt="Capa de {{ livro.titulo }}">
+                        {% else %}
+                        <div class="imagem-placeholder">Sem Capa</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="livro-info">
+                        <h2>{{ livro.titulo }}</h2>
+                        
+                        <div class="info-row">
+                            <span class="label">ISBN:</span>
+                            <span class="value">{{ livro.isbn }}</span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="label">Autor:</span>
+                            <span class="value">{{ livro.autor }}</span>
+                        </div>
+                        
+                        {% if livro.tradutores != 'Não disponível' %}
+                        <div class="info-row">
+                            <span class="label">Tradutor(es):</span>
+                            <span class="value">{{ livro.tradutores }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="info-row">
+                            <span class="label">Editora:</span>
+                            <span class="value">{{ livro.editora }}</span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="label">Ano de Publicação:</span>
+                            <span class="value">{{ livro.ano_publicacao }}</span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="label">Número de Páginas:</span>
+                            <span class="value">{{ livro.paginas }}</span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="label">Gênero (Universal):</span>
+                            <span class="value">{{ livro.genero_universal }}</span>
+                        </div>
+                        
+                        <div class="info-row">
+                            <span class="label">Gênero (Categorizado):</span>
+                            <span class="value"><strong>{{ livro.genero_categorizado }}</strong></span>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if livro.descricao %}
+                <div class="livro-descricao">
+                    <h3>Descrição</h3>
+                    <p>{{ livro.descricao }}</p>
+                </div>
+                {% endif %}
+                
+                {% if livro.categorias %}
+                <div class="livro-categorias">
+                    <h3>Categorias (Google Books)</h3>
+                    <div class="tags">
+                        {% for categoria in livro.categorias %}
+                        {% if categoria.strip() %}
+                        <span class="tag">{{ categoria.strip() }}</span>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="livro-acoes">
+                    <a href="{{ url_for('catalogo') }}" class="btn btn-secondary">← Voltar ao Catálogo</a>
+                    <form method="POST" action="{{ url_for('deletar_livro', isbn=livro.isbn) }}" style="display: inline;">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja deletar este livro?')">🗑️ Deletar</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

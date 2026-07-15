@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Catálogo de Livros</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>📚 Catálogo de Livros</h1>
+                <p>Seus livros catalogados</p>
+            </div>
+            <nav>
+                <a href="{{ url_for('index') }}" class="nav-link">Buscar</a>
+                <a href="{{ url_for('catalogo') }}" class="nav-link active">Ver Catálogo</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="catalogo-header">
+                <h2>Total de livros: <strong>{{ total }}</strong></h2>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">➕ Adicionar Livro</a>
+            </section>
+
+            {% if livros %}
+            <section class="catalogo-lista">
+                <div class="livros-grid">
+                    {% for livro in livros %}
+                    <div class="livro-card">
+                        <div class="livro-card-imagem">
+                            {% if livro.imagem %}
+                            <img src="{{ livro.imagem }}" alt="Capa de {{ livro.titulo }}">
+                            {% else %}
+                            <div class="imagem-placeholder-small">Sem Capa</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="livro-card-info">
+                            <h3>{{ livro.titulo }}</h3>
+                            <p class="autor">{{ livro.autor }}</p>
+                            <p class="editora">{{ livro.editora }}</p>
+                            <p class="ano">{{ livro.ano_publicacao }}</p>
+                            
+                            <div class="genero-badge">
+                                <span class="genero-categorizado">{{ livro.genero_categorizado }}</span>
+                            </div>
+                            
+                            <div class="card-acoes">
+                                <a href="{{ url_for('detalhes_livro', isbn=livro.isbn) }}" class="btn btn-small">Ver Detalhes</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% else %}
+            <section class="catalogo-vazio">
+                <p>📭 Nenhum livro no catálogo ainda.</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">Adicione seu primeiro livro</a>
+            </section>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>
